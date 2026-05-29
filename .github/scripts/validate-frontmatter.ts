@@ -42,6 +42,14 @@ function quoteSpecialValues(text: string): string {
         result.push(line);
         continue;
       }
+      // Skip block scalar indicators (e.g. `|`, `>`, `|-`, `>2`). These
+      // introduce valid multi-line YAML content; quoting them would turn the
+      // indicator into a literal string and break parsing of the indented
+      // lines that follow.
+      if (/^[|>]([+-]?\d*|\d+[+-]?)$/.test(value.trim())) {
+        result.push(line);
+        continue;
+      }
       if (YAML_SPECIAL_CHARS.test(value)) {
         const escaped = value.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
         result.push(`${key}: "${escaped}"`);
