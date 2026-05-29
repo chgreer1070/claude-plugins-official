@@ -46,7 +46,7 @@ function quoteSpecialValues(text: string): string {
       // introduce valid multi-line YAML content; quoting them would turn the
       // indicator into a literal string and break parsing of the indented
       // lines that follow.
-      if (/^[|>][+-]?\d*$/.test(value.trim())) {
+      if (/^[|>]([+-]?\d*|\d+[+-]?)$/.test(value.trim())) {
         result.push(line);
         continue;
       }
